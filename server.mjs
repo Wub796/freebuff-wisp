@@ -4,7 +4,7 @@ import { server as wisp } from "@mercuryworkshop/wisp-js/server";
 const PORT = Number.parseInt(process.env.PORT ?? "3000", 10);
 const HOST = "0.0.0.0";
 
-// The frontend is built to connect to wss://api.freebuff.is-a.dev/ (path "/").
+// The frontends connect to wss://freebuff-wisp.onrender.com/ (path "/").
 // wisp-js routes any WebSocket path that ends in "/" as a Wisp connection.
 wisp.options.wisp_version = 2;
 wisp.options.stream_limit_per_host = 32;

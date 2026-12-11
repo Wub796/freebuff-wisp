@@ -47,5 +47,6 @@ does not impose a fixed WebSocket connection timeout, but connections close
 when the instance stops or deploys. Each workspace gets 750 free instance hours
 per month.
 
-Add the custom domain `api.freebuff.is-a.dev` in the Render Dashboard. Render
-shows the CNAME target as `<service-name>.onrender.com`.
+The deployed frontends use the Render URL
+`wss://freebuff-wisp.onrender.com/`. A custom domain is optional; its CNAME
+target would be `freebuff-wisp.onrender.com`.
