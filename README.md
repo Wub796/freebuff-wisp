@@ -48,5 +48,7 @@ when the instance stops or deploys. Each workspace gets 750 free instance hours
 per month.
 
 The deployed frontends use the Render URL
-`wss://freebuff-wisp.onrender.com/`. A custom domain is optional; its CNAME
-target would be `freebuff-wisp.onrender.com`.
+`wss://freebuff-wisp.onrender.com/`.
+
+No custom domain is used. is-a.dev does not allow proxy services (Terms
+section 4.12), so the planned `api.freebuff.is-a.dev` domain is not active.
