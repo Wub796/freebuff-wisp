@@ -4,14 +4,14 @@ import { server as wisp } from "@mercuryworkshop/wisp-js/server";
 const PORT = Number.parseInt(process.env.PORT ?? "3000", 10);
 const HOST = "0.0.0.0";
 
-// The browser connects to wss://api.freebuff.is-a.dev/ (path "/").
+// The frontend is built to connect to wss://api.freebuff.is-a.dev/ (path "/").
 // wisp-js routes any WebSocket path that ends in "/" as a Wisp connection.
 wisp.options.wisp_version = 2;
 wisp.options.stream_limit_per_host = 32;
 wisp.options.stream_limit_total = 512;
 
 const server = http.createServer((req, res) => {
-  // Koyeb uses this endpoint for the HTTP health check.
+  // Render uses this endpoint for the HTTP health check.
   if (req.url === "/health") {
     res.writeHead(200, { "content-type": "application/json; charset=utf-8" });
     res.end(JSON.stringify({ status: "ok" }));

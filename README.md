@@ -30,7 +30,9 @@ docker run --rm -p 3000:3000 freebuff-wisp
 
 ## Render
 
-The `render.yaml` Blueprint creates a free Docker web service in Oregon:
+The live service was created with `render services create`. `render.yaml` is a
+validated Blueprint for re-creating it; do not apply both to the same workspace,
+because that can create a second service.
 
 ```bash
 render blueprints validate render.yaml
@@ -42,7 +44,8 @@ binds to `0.0.0.0`, and serves the HTTP health check at `/health`.
 Free web services spin down after 15 minutes without HTTP requests or WebSocket
 messages. The next request takes about one minute to start the service. Render
 does not impose a fixed WebSocket connection timeout, but connections close
-when the instance stops or deploys.
+when the instance stops or deploys. Each workspace gets 750 free instance hours
+per month.
 
 Add the custom domain `api.freebuff.is-a.dev` in the Render Dashboard. Render
 shows the CNAME target as `<service-name>.onrender.com`.
