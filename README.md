@@ -1,6 +1,6 @@
 # freebuff wisp backend
 
-A small [wisp-js](https://github.com/MercuryWorkshop/wisp-js) server for Koyeb.
+A small [wisp-js](https://github.com/MercuryWorkshop/wisp-js) server for Render.
 
 > The repository `MercuryWorkshop/wisp` does not exist. The current Wisp server
 > from Mercury Workshop is `@mercuryworkshop/wisp-js` (Node.js). `wisp-server-node`
@@ -13,7 +13,7 @@ npm ci
 npm start
 ```
 
-The server listens on `0.0.0.0:3000`. Check it with:
+The server listens on `0.0.0.0:3000` by default. Check it with:
 
 ```bash
 curl http://127.0.0.1:3000/health
@@ -28,11 +28,21 @@ docker build -t freebuff-wisp .
 docker run --rm -p 3000:3000 freebuff-wisp
 ```
 
-## Koyeb
+## Render
 
-Use the Dockerfile builder with HTTP port `3000`, route `/` to port `3000`,
-health check `GET /health` on port `3000`, one `free` instance in `fra` or `was`.
-Set `api.freebuff.is-a.dev` as the custom domain and point its CNAME at the
-`<org-id>.cname.koyeb.app` value that Koyeb shows for your organization.
+The `render.yaml` Blueprint creates a free Docker web service in Oregon:
 
-See `../KOYEB.md` for dashboard and CLI steps.
+```bash
+render blueprints validate render.yaml
+```
+
+Render sets `PORT` (default `10000`). The server reads `process.env.PORT`,
+binds to `0.0.0.0`, and serves the HTTP health check at `/health`.
+
+Free web services spin down after 15 minutes without HTTP requests or WebSocket
+messages. The next request takes about one minute to start the service. Render
+does not impose a fixed WebSocket connection timeout, but connections close
+when the instance stops or deploys.
+
+Add the custom domain `api.freebuff.is-a.dev` in the Render Dashboard. Render
+shows the CNAME target as `<service-name>.onrender.com`.
